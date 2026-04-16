@@ -11,6 +11,7 @@
 - Do not customize shadcn component internals or add one-off visual class overrides unless the user explicitly asks for that change.
 - Broad visual changes must flow through centralized design-system configuration, such as font variables, CSS theme tokens, border radius tokens, spacing scale, and shadcn configuration where applicable.
 - Keep the design system easy to retheme with minimal code changes for font, color scheme, roundness, spacing, and related foundational styling.
+- When composing Base UI button-like primitives such as `Dialog.Close`, `Dialog.Trigger`, `SheetClose`, or `SheetTrigger`, preserve native button semantics. Do not render links or other non-button elements through those primitives unless the primitive is explicitly configured for non-button rendering. If navigation is needed from a close/trigger action, use a real button and navigate in the click handler instead of rendering a `Link`.
 
 ## Data And Routing
 
@@ -18,6 +19,7 @@
 - Prefer Server Actions for mutations.
 - Avoid application data API routes unless they are absolutely needed for caching or integration behavior.
 - Route handlers are allowed when a framework or third-party integration requires them, including Auth.js, UploadThing, explicit cache revalidation, or webhooks.
+- Do not create or hand-edit Prisma migration files manually. Only create migrations with `prisma migrate` commands.
 
 ## Storefront
 
